@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 6월 고1 어법선택 · 채점</title>
+<style>
+:root{
+  --green:#1D9E75;--green-d:#0F6E56;--green-l:#E1F5EE;--green-deep:#085041;
+  --red:#A32D2D;--red-l:#FCEBEB;--red-deep:#501313;
+  --amber:#BA7517;--amber-l:#FAEEDA;--amber-deep:#633806;
+  --blue:#185FA5;--blue-l:#E6F1FB;--blue-deep:#0C3A6B;
+  --purple:#6B3FA0;--purple-l:#F0EAF9;--purple-deep:#2E1248;
+  --bg:#F5F3EF;--card:#FFFFFF;--border:rgba(0,0,0,0.08);
+  --text:#1a1a1a;--muted:#666;--hint:#aaa;--r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+#app{max-width:700px;margin:0 auto;padding:24px 16px 60px;}
+
+.re-logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;}
+.re-mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--green),var(--green-deep));display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(29,158,117,.32);}
+.re-mark span{color:#fff;font-weight:800;font-size:18px;letter-spacing:-.5px;font-family:var(--font-sans,system-ui);}
+.re-name{display:flex;flex-direction:column;line-height:1.15;text-align:left;}
+.re-name b{font-size:14px;font-weight:800;color:var(--green-deep);letter-spacing:-.2px;}
+.re-name small{font-size:10px;color:var(--muted);letter-spacing:.04em;}
+.re-foot{margin-top:18px;text-align:center;font-size:11px;color:var(--muted);letter-spacing:.03em;}
+.re-foot b{color:var(--green);font-weight:800;}
+
+.intro-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:2.5rem 2rem;text-align:center;margin-top:16px;}
+.intro-logo{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:18px;}
+.intro-title{font-size:26px;font-weight:800;line-height:1.3;margin-bottom:6px;}
+.intro-sub{font-size:14px;color:var(--muted);margin-bottom:24px;}
+.type-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px;}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.info-card{background:var(--bg);border-radius:var(--rs);padding:14px 8px;text-align:center;}
+.info-num{font-size:22px;font-weight:800;color:var(--green);}
+.info-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px;}
+
+.range-section{margin:8px 0 20px;text-align:left;}
+.range-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.range-title{font-size:13px;font-weight:800;color:var(--text);}
+.range-actions{display:flex;gap:6px;}
+.range-btn{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;}
+.range-btn:hover{border-color:var(--green);color:var(--green-deep);}
+.range-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.range-chip{font-size:12px;font-weight:700;padding:8px 4px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;text-align:center;transition:all .12s;user-select:none;}
+.range-chip.on{border-color:var(--green);background:var(--green-l);color:var(--green-deep);}
+.range-info{font-size:12px;color:var(--muted);margin-top:10px;text-align:center;}
+.range-info b{color:var(--green-deep);font-weight:800;}
+.range-warn{color:var(--red);font-weight:700;}
+
+.time-card{background:var(--bg);border-radius:var(--rs);padding:10px 12px;display:flex;align-items:center;gap:8px;}
+.time-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.time-lbl{font-size:12px;color:var(--muted);}
+.time-val{font-size:13px;font-weight:700;}
+.start-btn{width:100%;padding:16px;font-size:16px;font-weight:800;font-family:inherit;background:var(--green);color:#fff;border:none;border-radius:var(--r);cursor:pointer;transition:background .15s,transform .1s;}
+.start-btn:hover{background:var(--green-d);}
+.start-btn:active{transform:scale(.98);}
+.type-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;}
+.tb-g{background:var(--blue-l);color:var(--blue-deep);}
+.tb-b{background:var(--purple-l);color:var(--purple-deep);}
+.tb-o{background:var(--amber-l);color:var(--amber-deep);}
+.tb-w{background:var(--green-l);color:var(--green-deep);}
+.hd-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.quiz-counter{font-size:13px;font-weight:700;color:var(--muted);}
+.cutline-chip{font-size:12px;font-weight:700;color:var(--green-deep);background:var(--green-l);padding:3px 10px;border-radius:99px;}
+.progress-wrap{height:5px;background:#DDD;border-radius:99px;overflow:hidden;margin-bottom:12px;}
+.progress-fill{height:5px;background:var(--green);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.timer-row{display:flex;justify-content:flex-end;margin-bottom:12px;}
+.timer-block{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.timer-lbl{font-size:10px;color:var(--hint);text-transform:uppercase;letter-spacing:.05em;}
+.timer-ring{position:relative;width:52px;height:52px;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring circle{fill:none;stroke-width:4;}
+.ring-bg{stroke:#E0E0E0;}
+.ring-fill{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .4s;}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--text);}
+.tw .ring-fill{stroke:var(--amber);}.tw .timer-num{color:var(--amber);}
+.td .ring-fill{stroke:var(--red);}.td .timer-num{color:var(--red);}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.td .timer-ring{animation:pulse .8s infinite;}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:14px;animation:fadeUp .22s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.q-num{font-size:11px;color:var(--hint);margin-bottom:8px;}
+.q-en{font-size:15px;line-height:2;margin-bottom:14px;color:var(--text);}
+.q-sub{font-size:14px;color:var(--text);margin-bottom:12px;line-height:1.7;}
+.blank-tag{font-weight:800;font-size:14px;color:var(--blue);background:var(--blue-l);padding:2px 8px;border-radius:5px;margin:0 2px;}
+.choices{display:flex;gap:8px;flex-wrap:wrap;}
+.choice-btn{flex:1;min-width:90px;padding:11px 12px;font-size:14px;font-family:inherit;border:1.5px solid var(--border);border-radius:var(--rs);background:var(--card);color:var(--text);cursor:pointer;text-align:center;font-weight:600;transition:all .12s;}
+.choice-btn:hover:not(:disabled){border-color:var(--green);background:var(--green-l);color:var(--green-deep);}
+.choice-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green-deep);font-weight:800;}
+.choice-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red-deep);}
+.choice-btn:disabled{cursor:default;}
+.blank-input-wrap{display:flex;gap:8px;}
+.blank-input{flex:1;padding:11px 13px;font-size:15px;font-family:inherit;border:1.5px solid #CCC;border-radius:var(--rs);background:#FAFAFA;color:var(--text);outline:none;transition:border-color .15s;}
+.blank-input:focus{border-color:var(--purple);background:#fff;}
+.blank-input.correct{border-color:var(--green);background:var(--green-l);color:var(--green-deep);}
+.blank-input.wrong{border-color:var(--red);background:var(--red-l);color:var(--red-deep);}
+.submit-btn{padding:11px 16px;font-size:14px;font-weight:700;font-family:inherit;background:var(--purple);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;white-space:nowrap;}
+.submit-btn:hover{background:var(--purple-deep);}
+.answer-reveal{margin-top:10px;padding:9px 13px;border-radius:var(--rs);font-size:13px;font-weight:600;}
+.ar-ok{background:var(--green-l);color:var(--green-deep);}
+.ar-ng{background:var(--red-l);color:var(--red-deep);}
+.order-area-lbl{font-size:11px;color:var(--hint);margin-bottom:6px;font-weight:700;text-transform:uppercase;}
+.order-area{min-height:50px;border:2px dashed #DDD;border-radius:var(--rs);padding:8px 10px;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;align-items:center;}
+.order-area.filled{border-color:var(--amber);background:var(--amber-l);}
+.word-chip{padding:7px 13px;font-size:14px;font-weight:600;border-radius:99px;cursor:pointer;transition:all .14s;user-select:none;white-space:nowrap;}
+.wc-avail{background:var(--card);border:1.5px solid var(--border);color:var(--text);}
+.wc-avail:hover{border-color:var(--amber);background:var(--amber-l);color:var(--amber-deep);}
+.wc-placed{background:var(--amber-l);border:1.5px solid var(--amber);color:var(--amber-deep);}
+.order-check-btn{width:100%;padding:12px;font-size:14px;font-weight:800;font-family:inherit;background:var(--amber);color:#fff;border:none;border-radius:var(--rs);cursor:pointer;margin-top:6px;}
+.order-check-btn:hover:not(:disabled){background:var(--amber-deep);}
+.order-check-btn:disabled{background:#CCC;cursor:default;}
+.timeout-msg{margin-top:10px;padding:10px 14px;border-radius:var(--rs);font-size:13px;font-weight:600;background:var(--amber-l);color:var(--amber-deep);border:1px solid #FAC775;}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:30px 22px;text-align:center;margin-bottom:14px;}
+.result-emoji{font-size:46px;margin-bottom:10px;}
+.result-score{font-size:54px;font-weight:800;line-height:1;margin-bottom:8px;}
+.score-pass{color:var(--green);}.score-fail{color:var(--red);}
+.result-badge{display:inline-block;padding:5px 16px;border-radius:99px;font-size:14px;font-weight:800;margin-bottom:8px;}
+.badge-pass{background:var(--green-l);color:var(--green-deep);}
+.badge-fail{background:var(--red-l);color:var(--red-deep);}
+.result-pct{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.result-range{background:var(--bg);border-radius:var(--rs);padding:11px 14px;margin-bottom:18px;text-align:left;}
+.result-range-lbl{font-size:11px;font-weight:800;color:var(--green-deep);margin-bottom:7px;display:flex;align-items:center;gap:5px;}
+.result-range-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.rr-chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--green-l);color:var(--green-deep);}
+.result-range-note{font-size:10px;color:var(--muted);margin-top:7px;}
+
+.stat-row{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;}
+.stat-card{background:var(--bg);border-radius:var(--rs);padding:12px 16px;}
+.stat-num{font-size:22px;font-weight:800;}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+.s-ok{color:var(--green);}.s-ng{color:var(--red);}.s-to{color:var(--amber);}
+.retry-btn{width:100%;padding:14px;font-size:15px;font-weight:800;font-family:inherit;background:var(--green);color:#fff;border:none;border-radius:var(--r);cursor:pointer;transition:background .15s,transform .1s;}
+.retry-btn:hover{background:var(--green-d);}
+.retry-btn:active{transform:scale(.98);}
+.review-title{font-size:14px;font-weight:800;margin-bottom:10px;margin-top:14px;}
+.review-item{background:var(--card);border:1px solid #F09595;border-radius:var(--rs);padding:13px 15px;margin-bottom:8px;}
+.review-item.to{border-color:#FAC775;}
+.r-num{font-size:11px;color:var(--hint);margin-bottom:6px;}
+.r-en{font-size:13px;color:var(--text);margin-bottom:8px;line-height:1.8;}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;margin-right:4px;margin-top:2px;}
+.tag-ng{background:var(--red-l);color:var(--red-deep);}
+.tag-ok{background:var(--green-l);color:var(--green-deep);}
+.tag-to{background:var(--amber-l);color:var(--amber-deep);}
+.review-item.ok{border-color:#9BD9BE;}
+.r-en .blank-mark{color:var(--green);font-weight:800;}
+.r-qsub{font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600;}
+.r-ox{font-weight:800;margin-left:4px;}
+.r-ox.ox-o{color:var(--green);}
+.r-ox.ox-x{color:var(--red);}
+.review-allnote{font-size:11px;color:var(--muted);margin-bottom:10px;}
+.hist-section{margin-top:20px;}
+.hist-title{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.hist-clear{font-size:11px;font-weight:600;color:var(--red);background:none;border:none;cursor:pointer;}
+.hist-empty{font-size:13px;color:var(--hint);text-align:center;padding:20px 0;}
+.hist-item{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:12px 16px;margin-bottom:8px;cursor:pointer;transition:border-color .15s;}
+.hist-item:hover{border-color:var(--green);}
+.hist-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.hist-left{flex:1;}
+.hist-date{font-size:11px;color:var(--hint);margin-bottom:4px;}
+.hist-score{font-size:18px;font-weight:800;}
+.hist-score.pass{color:var(--green);}.hist-score.fail{color:var(--red);}
+.hist-pct{font-size:12px;color:var(--muted);margin-top:2px;}
+.hist-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;}
+.hb-pass{background:var(--green-l);color:var(--green-deep);}
+.hb-fail{background:var(--red-l);color:var(--red-deep);}
+.hist-bar-wrap{width:80px;height:6px;background:#E0E0E0;border-radius:99px;overflow:hidden;margin-top:4px;}
+.hist-bar{height:6px;border-radius:99px;}
+.hist-detail{margin-top:12px;border-top:1px solid var(--border);padding-top:10px;display:none;}
+.hist-detail.open{display:block;}
+.hd-item{background:var(--bg);border-radius:var(--rs);padding:10px 12px;margin-bottom:6px;}
+.hd-item.hd-to{border-left:3px solid var(--amber);}
+.hd-item.hd-ng{border-left:3px solid var(--red);}
+.hd-qnum{font-size:10px;color:var(--hint);margin-bottom:4px;}
+.hd-en{font-size:12px;line-height:1.7;margin-bottom:5px;}
+.hd-tags{display:flex;flex-wrap:wrap;gap:4px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const ALL_Q = [
+  {n:'1',t:'g',p:'18',prev:'I am Trixie Mitchell, the director of the Riverside Community Center.',en:'I am [A] to invite you to a book donation drive.',blanks:[{l:'[A]',c:['pleasing','pleased'],a:'pleased'}]},
+  {n:'2',t:'g',p:'18',prev:'I am pleased to invite you to a book donation drive.',en:'We are [A] used books to support our reading programs for children and teenagers.',blanks:[{l:'[A]',c:['collecting','collected'],a:'collecting'}]},
+  {n:'3',t:'g',p:'18',prev:'We are collecting used books to support our reading programs for children and teenagers.',en:'By donating books, you can help young readers [A] the joy of reading.',blanks:[{l:'[A]',c:['discover','discovering'],a:'discover'}]},
+  {n:'4',t:'g',p:'18',prev:'By donating books, you can help young readers discover the joy of reading.',en:'Any books in good condition [A] gladly accepted, including novels, poetry, and non-fiction books.',blanks:[{l:'[A]',c:['are','is'],a:'are'}]},
+  {n:'5',t:'g',p:'18',prev:'Any books in good condition are gladly accepted, including novels, poetry, and non-fiction books.',en:'You can bring your books to our community center [A] our operating hours.',blanks:[{l:'[A]',c:['during','while'],a:'during'}]},
+  {n:'6',t:'g',p:'19',prev:'Daniel was on his way to the train station for a business trip.',en:'He was [A] a bus when it suddenly stopped.',blanks:[{l:'[A]',c:['riding','ridden'],a:'riding'}]},
+  {n:'7',t:'g',p:'19',prev:'The driver announced, "We have a mechanical problem."',en:'Daniel grew [A] about missing his train.',blanks:[{l:'[A]',c:['nervous','nervously'],a:'nervous'}]},
+  {n:'8',t:'g',p:'19',prev:'Without hesitation, he got off the bus and took a taxi to the station.',en:'Still, he kept [A] about not making it in time.',blanks:[{l:'[A]',c:['to worry','worrying'],a:'worrying'}]},
+  {n:'9',t:'g',p:'19',prev:'Still, he kept worrying about not making it in time.',en:'When he finally [A] the station, he found out the train was delayed by ten minutes.',blanks:[{l:'[A]',c:['reached at','reached'],a:'reached'}]},
+  {n:'10',t:'g',p:'20',prev:'Remember how you learned to drive or cook?',en:'You practiced while someone coached you, [A] you what to do until you were able to coach yourself and then, eventually, do it automatically.',blanks:[{l:'[A]',c:['reminding','reminded'],a:'reminding'}]},
+  {n:'11',t:'g',p:'20',prev:'Remember how you learned to drive or cook?',en:'You practiced while someone coached you, reminding you what to do until you were able to coach yourself and then, eventually, [A] it automatically.',blanks:[{l:'[A]',c:['do','did'],a:'do'}]},
+  {n:'12',t:'g',p:'20',prev:'Children learn values much the same way.',en:'They practice different kinds of behavior, while, you, as coach, [A] focus their attention on what is important and on fine-tuning important skills.',blanks:[{l:'[A]',c:['helping','help'],a:'help'}]},
+  {n:'13',t:'g',p:'20',prev:'Children learn values much the same way.',en:'They practice different kinds of behavior, while, you, as coach, help [A] their attention on what is important and on fine-tuning important skills.',blanks:[{l:'[A]',c:['focus','focusing'],a:'focus'}]},
+  {n:'14',t:'g',p:'20',prev:'You support them with your praise, encouragement and gentle reminders.',en:'If you don\'t coach your child, she will find her coaches elsewhere and [A] by the values of the media, her peers and anyone else who captures her interest.',blanks:[{l:'[A]',c:['guide','be guided'],a:'be guided'}]},
+  {n:'15',t:'g',p:'20',prev:'If you don\'t coach your child, she will find her coaches elsewhere and be guided by the values of the media, her peers and anyone else who captures her interest.',en:'So, step up to the plate, don\'t be afraid and help your child [A] how to be a good person, step by step.',blanks:[{l:'[A]',c:['learn','learning'],a:'learn'}]},
+  {n:'16',t:'g',p:'21',prev:'A classical ideal of truth and knowledge is the concept of a market for ideas.',en:'As thinking individuals, we encounter competing ideas, we evaluate them for their best fit to reality, and then let the best and brightest facts [A] the basis of our beliefs.',blanks:[{l:'[A]',c:['to form','form'],a:'form'}]},
+  {n:'17',t:'g',p:'21',prev:'We shop for words not because they contain ideas, but because they contain stories about ideas.',en:'Often we are not [A] statements as facts to help us figure out what we should believe.',blanks:[{l:'[A]',c:['seeking','sought'],a:'seeking'}]},
+  {n:'18',t:'g',p:'21',prev:'We shop for words not because they contain ideas, but because they contain stories about ideas.',en:'Often we are not seeking statements as facts to help us [A] out what we should believe.',blanks:[{l:'[A]',c:['figure','figuring'],a:'figure'}]},
+  {n:'19',t:'g',p:'21',prev:'Usually we already know what we believe.',en:'What we seek [A] statements to justify those beliefs ― the lawyer\'s way.',blanks:[{l:'[A]',c:['are','is'],a:'are'}]},
+  {n:'20',t:'g',p:'22',prev:'Suppose you have been working on the solution to a challenging technological problem for many years.',en:'Let\'s also [A] that you have been paying attention to whatever else you have encountered that might be related to the problem.',blanks:[{l:'[A]',c:['to suppose','suppose'],a:'suppose'}]},
+  {n:'21',t:'g',p:'22',prev:'Let\'s also suppose that you have been paying attention to whatever else you have encountered that might be related to the problem.',en:'In that case, chances are that creative solutions to the problem could suddenly pop up in your mind when you are [A].',blanks:[{l:'[A]',c:['relaxing','relaxed'],a:'relaxed'}]},
+  {n:'22',t:'g',p:'22',prev:'On the contrary, breadth of experience is the key to creativity.',en:'If your experience is [A] to a narrow range of topics, then the scope of your imagination will likewise be narrow, which would be harmful to creativity.',blanks:[{l:'[A]',c:['limiting','limited'],a:'limited'}]},
+  {n:'23',t:'g',p:'22',prev:'On the contrary, breadth of experience is the key to creativity.',en:'If your experience is limited to a narrow range of topics, then the scope of your imagination will likewise be narrow, [A] would be harmful to creativity.',blanks:[{l:'[A]',c:['that','which'],a:'which'}]},
+  {n:'24',t:'g',p:'23',prev:'Shame is about who we are, and guilt is about our behaviors.',en:'We feel guilty when we hold up something we\'ve done or [A] to do against the kind of person we want to be.',blanks:[{l:'[A]',c:['fail','failed'],a:'failed'}]},
+  {n:'25',t:'g',p:'23',prev:'When we apologize for something we\'ve done, make amends to others, or change a behavior that we don\'t feel good about, guilt is most often the motivator.',en:'Guilt is just as [A] as shame, but its effect is often positive while shame often is destructive.',blanks:[{l:'[A]',c:['powerful','powerfully'],a:'powerful'}]},
+  {n:'26',t:'g',p:'23',prev:'Guilt is just as powerful as shame, but its effect is often positive while shame often is destructive.',en:'When we see people [A], make amends, or replace negative behaviors with more positive ones, guilt is often the motivator, not shame.',blanks:[{l:'[A]',c:['to apologize','apologize'],a:'apologize'}]},
+  {n:'27',t:'g',p:'23',prev:'Guilt is just as powerful as shame, but its effect is often positive while shame often is destructive.',en:'When we see people apologize, make amends, or replace negative behaviors with more positive [A], guilt is often the motivator, not shame.',blanks:[{l:'[A]',c:['one','ones'],a:'ones'}]},
+  {n:'28',t:'g',p:'24',prev:'',en:'Let\'s look at what is [A] in your brain when scrolling on social media, a quick dopamine activity.',blanks:[{l:'[A]',c:['occurring','occurred'],a:'occurring'}]},
+  {n:'29',t:'g',p:'24',prev:'Let\'s look at what is occurring in your brain when scrolling on social media, a quick dopamine activity.',en:'Let\'s look at what is occurring in your brain when [A] on social media, a quick dopamine activity.',blanks:[{l:'[A]',c:['scrolling','scrolled'],a:'scrolling'}]},
+  {n:'30',t:'g',p:'24',prev:'Let\'s look at what is occurring in your brain when scrolling on social media, a quick dopamine activity.',en:'You open your social media apps and immediately you notice you feel really good, your dopamine levels increase incredibly fast and pleasure is [A] in your brain.',blanks:[{l:'[A]',c:['experiencing','experienced'],a:'experienced'}]},
+  {n:'31',t:'g',p:'24',prev:'The challenge this creates is as with everything in our universe: as the laws of physics explain, \'what goes up, must come down\'.',en:'Your brain and body are always seeking something [A] \'homeostasis\', which simply means balance.',blanks:[{l:'[A]',c:['calling','called'],a:'called'}]},
+  {n:'32',t:'g',p:'24',prev:'The challenge this creates is as with everything in our universe: as the laws of physics explain, \'what goes up, must come down\'.',en:'Your brain and body are always seeking something called \'homeostasis\', [A] simply means balance.',blanks:[{l:'[A]',c:['that','which'],a:'which'}]},
+  {n:'33',t:'g',p:'24',prev:'Your brain and body are always seeking something called \'homeostasis\', which simply means balance.',en:'With this in mind, when dopamine levels increase incredibly fast when [A] social media, the brain then thinks, \'Wow, how are my dopamine levels so high?\'',blanks:[{l:'[A]',c:['scrolling','scrolled'],a:'scrolling'}]},
+  {n:'34',t:'g',p:'24',prev:'With this in mind, when dopamine levels increase incredibly fast when scrolling social media, the brain then thinks, \'Wow, how are my dopamine levels so high?\'',en:'In order to achieve homeostasis, or balance, the dopamine then has to quickly drop an equal amount below your baseline level in order to rebalance, [A] you feel even worse than before you started scrolling.',blanks:[{l:'[A]',c:['making','made'],a:'making'}]},
+  {n:'35',t:'g',p:'24',prev:'With this in mind, when dopamine levels increase incredibly fast when scrolling social media, the brain then thinks, \'Wow, how are my dopamine levels so high?\'',en:'the dopamine then has to quickly drop an equal amount below your baseline level in order to rebalance, making you [A] even worse than before you started scrolling.',blanks:[{l:'[A]',c:['feel','feeling'],a:'feel'}]},
+  {n:'36',t:'g',p:'24',prev:'With this in mind, when dopamine levels increase incredibly fast when scrolling social media, the brain then thinks, \'Wow, how are my dopamine levels so high?\'',en:'the dopamine then has to quickly drop an equal amount below your baseline level in order to rebalance, making you feel [A] worse than before you started scrolling.',blanks:[{l:'[A]',c:['even','very'],a:'even'}]},
+  {n:'37',t:'g',p:'25',prev:'More than half of the people in the U.K. and the U.S. did not trust self-driving cars at all.',en:'China was the only country [A] the percentage of people who trusted self-driving cars a lot was over 40%.',blanks:[{l:'[A]',c:['where','which'],a:'where'}]},
+  {n:'38',t:'g',p:'25',prev:'More than half of the people in the U.K. and the U.S. did not trust self-driving cars at all.',en:'China was the only country where the percentage of people who trusted self-driving cars a lot [A] over 40%.',blanks:[{l:'[A]',c:['was','were'],a:'was'}]},
+  {n:'39',t:'g',p:'25',prev:'China and India had the same percentage of people who trusted self-driving cars a little.',en:'In India, the percentage of people who did not trust self-driving cars at all [A] the second lowest among the four countries.',blanks:[{l:'[A]',c:['was','were'],a:'was'}]},
+  {n:'40',t:'g',p:'26',prev:'',en:'George Bird Grinnell, one of the leading figures in early American conservation, [A] born in New York in 1849.',blanks:[{l:'[A]',c:['being','was'],a:'was'}]},
+  {n:'41',t:'g',p:'26',prev:'George Bird Grinnell, one of the leading figures in early American conservation, was born in New York in 1849.',en:'[A] up near Audubon Park, he developed an early interest in birds.',blanks:[{l:'[A]',c:['Growing','Grown'],a:'Growing'}]},
+  {n:'42',t:'g',p:'26',prev:'Growing up near Audubon Park, he developed an early interest in birds.',en:'After [A] Yale University, he joined his first scientific expedition, which led to his career in American conservation.',blanks:[{l:'[A]',c:['graduating','graduating from'],a:'graduating from'}]},
+  {n:'43',t:'g',p:'26',prev:'Growing up near Audubon Park, he developed an early interest in birds.',en:'After graduating from Yale University, he joined his first scientific expedition, [A] led to his career in American conservation.',blanks:[{l:'[A]',c:['that','which'],a:'which'}]},
+  {n:'44',t:'g',p:'26',prev:'After graduating from Yale University, he joined his first scientific expedition, which led to his career in American conservation.',en:'From the late 1870s, he wrote many articles in Forest and Stream [A] for wildlife conservation.',blanks:[{l:'[A]',c:['calling','called'],a:'calling'}]},
+  {n:'45',t:'g',p:'26',prev:'From the late 1870s, he wrote many articles in Forest and Stream calling for wildlife conservation.',en:'Grinnell contributed to [A] early conservation organizations, including the Audubon Society, and helped with the establishment of Glacier National Park in 1910.',blanks:[{l:'[A]',c:['found','founding'],a:'founding'}]},
+  {n:'46',t:'g',p:'27',prev:'Junior Coding Camp',en:'[A] the world of coding through easy, hands-on activities!',blanks:[{l:'[A]',c:['Explore','Exploring'],a:'Explore'}]},
+  {n:'47',t:'g',p:'29',prev:'Literature, in its essence, is a testament to the enduring power of human creativity and expression.',en:'It transcends time and space, [A] us with the thoughts and emotions of people from all walks of life, across centuries and cultures.',blanks:[{l:'[A]',c:['connecting','connected'],a:'connecting'}]},
+  {n:'48',t:'g',p:'29',prev:'It transcends time and space, connecting us with the thoughts and emotions of people from all walks of life, across centuries and cultures.',en:'[A] the rise of new technologies and the ever-changing landscape of media, literature has retained its relevance and significance as a timeless art form.',blanks:[{l:'[A]',c:['Despite','Though'],a:'Despite'}]},
+  {n:'49',t:'g',p:'29',prev:'Despite the rise of new technologies and the ever-changing landscape of media, literature has retained its relevance and significance as a timeless art form.',en:'One reason for literature\'s enduring power is its ability to capture and [A] the complexities of the human experience.',blanks:[{l:'[A]',c:['convey','conveys'],a:'convey'}]},
+  {n:'50',t:'g',p:'29',prev:'Through the written word, authors have the unique ability to explore the depths of human emotion, the nuances of relationships, and the challenges and triumphs of the human spirit.',en:'Literature allows us [A] ourselves reflected in the pages of a book, to empathize with characters different from ourselves, and to gain a deeper understanding of the human condition.',blanks:[{l:'[A]',c:['to see','seeing'],a:'to see'}]},
+  {n:'51',t:'g',p:'29',prev:'Through the written word, authors have the unique ability to explore the depths of human emotion, the nuances of relationships, and the challenges and triumphs of the human spirit.',en:'Literature allows us to see ourselves [A] in the pages of a book, to empathize with characters different from ourselves, and to gain a deeper understanding of the human condition.',blanks:[{l:'[A]',c:['reflecting','reflected'],a:'reflected'}]},
+  {n:'52',t:'g',p:'30',prev:'',en:'A viewfinder is a piece of card with a hole [A] through it in the middle, which can be used to isolate a part of a picture or object.',blanks:[{l:'[A]',c:['cutting','cut'],a:'cut'}]},
+  {n:'53',t:'g',p:'30',prev:'',en:'A viewfinder is a piece of card with a hole cut through it in the middle, [A] can be used to isolate a part of a picture or object.',blanks:[{l:'[A]',c:['that','which'],a:'which'}]},
+  {n:'54',t:'g',p:'30',prev:'',en:'A viewfinder is a piece of card with a hole cut through it in the middle, which can be used to [A] a part of a picture or object.',blanks:[{l:'[A]',c:['isolate','isolating'],a:'isolate'}]},
+  {n:'55',t:'g',p:'30',prev:'A viewfinder is a piece of card with a hole cut through it in the middle, which can be used to isolate a part of a picture or object.',en:'It allows us [A] on one small part or area without being distracted by the whole of what can be seen.',blanks:[{l:'[A]',c:['to concentrate','concentrating'],a:'to concentrate'}]},
+  {n:'56',t:'g',p:'30',prev:'A viewfinder is a piece of card with a hole cut through it in the middle, which can be used to isolate a part of a picture or object.',en:'It allows us to concentrate on one small part or area without [A] by the whole of what can be seen.',blanks:[{l:'[A]',c:['distracting','being distracted'],a:'being distracted'}]},
+  {n:'57',t:'g',p:'30',prev:'It allows us to concentrate on one small part or area without being distracted by the whole of what can be seen.',en:'It is a useful tool that can help children [A] or organise their observation and drawing.',blanks:[{l:'[A]',c:['focus','focusing'],a:'focus'}]},
+  {n:'58',t:'g',p:'30',prev:'It is a useful tool that can help children focus or organise their observation and drawing.',en:'It can support hesitant children by giving a boundary to [A] they are looking at and it can help children who find it hard to keep track of where and what they are looking at, by bringing them back to the same area each time they look and look back.',blanks:[{l:'[A]',c:['what','which'],a:'what'}]},
+  {n:'59',t:'g',p:'30',prev:'It is a useful tool that can help children focus or organise their observation and drawing.',en:'It can support hesitant children by giving a boundary to what they are looking at and it can help children who find [A] hard to keep track of where and what they are looking at, by bringing them back to the same area each time they look and look back.',blanks:[{l:'[A]',c:['it','this'],a:'it'}]},
+  {n:'60',t:'g',p:'30',prev:'It can support hesitant children by giving a boundary to what they are looking at and it can help children who find it hard to keep track of where and what they are looking at, by bringing them back to the same area each time they look and look back.',en:'When you are making viewfinders for use with the children you are supporting, [A] into consideration the size of the card.',blanks:[{l:'[A]',c:['taking','take'],a:'take'}]},
+  {n:'61',t:'g',p:'31',prev:'While you\'re reading this, you\'re changing.',en:'You\'re aging (a minute amount, thankfully), but the neural networks in your brain [A] also imperceptibly changing as you perceive each word.',blanks:[{l:'[A]',c:['are','is'],a:'are'}]},
+  {n:'62',t:'g',p:'31',prev:'You\'re aging (a minute amount, thankfully), but the neural networks in your brain are also imperceptibly changing as you perceive each word.',en:'Crucially, even when we\'re seemingly not doing anything of note, events are [A] place outside your immediate surroundings that will change your life in the future, though you won\'t realize it yet.',blanks:[{l:'[A]',c:['taking','taken'],a:'taking'}]},
+  {n:'63',t:'g',p:'31',prev:'Crucially, even when we\'re seemingly not doing anything of note, events are taking place outside your immediate surroundings that will change your life in the future, though you won\'t realize it yet.',en:'Heraclitus, the ancient Greek philosopher, rightly [A] out, "No man ever steps in the same river twice. For it\'s not the same river and he\'s not the same man."',blanks:[{l:'[A]',c:['pointing','pointed'],a:'pointed'}]},
+  {n:'64',t:'g',p:'31',prev:'Heraclitus, the ancient Greek philosopher, rightly pointed out, "No man ever steps in the same river twice. For it\'s not the same river and he\'s not the same man."',en:'To that, Cratylus, a student of Heraclitus, [A] that we are not mere passive observers.',blanks:[{l:'[A]',c:['adding','added'],a:'added'}]},
+  {n:'65',t:'g',p:'32',prev:'Don\'t.',en:'If you study in different places, that helps [A] variety, and that rich experience can reinforce what you are learning.',blanks:[{l:'[A]',c:['creating','create'],a:'create'}]},
+  {n:'66',t:'g',p:'32',prev:'Don\'t.',en:'If you study in different places, that helps create variety, and that rich experience can reinforce [A] you are learning.',blanks:[{l:'[A]',c:['that','what'],a:'what'}]},
+  {n:'67',t:'g',p:'32',prev:'Numerous experiments have found that if learners simply study in at least two different places, they are more likely to recall the material.',en:'Some students returned to the same room twice while their counterparts spent the same amount of time [A] between two locations.',blanks:[{l:'[A]',c:['dividing','divided'],a:'divided'}]},
+  {n:'68',t:'g',p:'32',prev:'Some students returned to the same room twice while their counterparts spent the same amount of time divided between two locations.',en:'When [A] to recall as many words on the list as possible, those who had moved around did far better.',blanks:[{l:'[A]',c:['asking','asked'],a:'asked'}]},
+  {n:'69',t:'g',p:'32',prev:'Some students returned to the same room twice while their counterparts spent the same amount of time divided between two locations.',en:'When asked to recall as many words on the list as possible, those who had moved around did [A] better.',blanks:[{l:'[A]',c:['far','very'],a:'far'}]},
+  {n:'70',t:'g',p:'32',prev:'When asked to recall as many words on the list as possible, those who had moved around did far better.',en:'Variety creates rich association, even when those connections form in the background, totally outside of [A] we are consciously thinking.',blanks:[{l:'[A]',c:['what','which'],a:'what'}]},
+  {n:'71',t:'g',p:'33',prev:'',en:'Talking about what something smells like is the most basic way of talking about our olfactory experience, and even this most basic way of talking about smells [A] challenging.',blanks:[{l:'[A]',c:['are','is'],a:'is'}]},
+  {n:'72',t:'g',p:'33',prev:'Talking about what something smells like is the most basic way of talking about our olfactory experience, and even this most basic way of talking about smells is challenging.',en:'There are no words in the English language to describe smells in the same way [A] "blue" or "green" describe colors.',blanks:[{l:'[A]',c:['which','in which'],a:'in which'}]},
+  {n:'73',t:'g',p:'33',prev:'Things smell "flowery," "fruity," or "fishy."',en:'Furthermore, even the most familiar odors are difficult to identify when they are not [A] in their usual context.',blanks:[{l:'[A]',c:['experiencing','experienced'],a:'experienced'}]},
+  {n:'74',t:'g',p:'33',prev:'Obviously, even those who couldn\'t name any of these odors would drink the beer but not the urine or the motor oil.',en:'This is how evolution [A] our brain: We respond to odors correctly in many different ways, but we are not well-equipped to talk about them.',blanks:[{l:'[A]',c:['has shaped','has been shaped'],a:'has shaped'}]},
+  {n:'75',t:'g',p:'34',prev:'',en:'A particularly powerful way [A] human beings adapt and adjust to their circumstances is by changing behaviors in light of the consequences that they yield.',blanks:[{l:'[A]',c:['which','in which'],a:'in which'}]},
+  {n:'76',t:'g',p:'34',prev:'',en:'A particularly powerful way in which human beings adapt and adjust to their circumstances [A] by changing behaviors in light of the consequences that they yield.',blanks:[{l:'[A]',c:['are','is'],a:'is'}]},
+  {n:'77',t:'g',p:'34',prev:'A particularly powerful way in which human beings adapt and adjust to their circumstances is by changing behaviors in light of the consequences that they yield.',en:'For instance, a child who gets praised by her teacher for doing an exercise [A] is likely to continue doing the exercise in that way.',blanks:[{l:'[A]',c:['correct','correctly'],a:'correctly'}]},
+  {n:'78',t:'g',p:'34',prev:'For instance, a child who gets praised by her teacher for doing an exercise correctly is likely to continue doing the exercise in that way.',en:'A dancer who feels that a particular conditioning exercise is not giving any results [A] likely to give that exercise up in favor of another one that seems more promising.',blanks:[{l:'[A]',c:['are','is'],a:'is'}]},
+  {n:'79',t:'g',p:'34',prev:'A dancer who feels that a particular conditioning exercise is not giving any results is likely to give that exercise up in favor of another one that seems more promising.',en:'In general, we tend to do things that bring us some kind of benefit or act in ways that help us [A] some kind of problem, discomfort, or disadvantage.',blanks:[{l:'[A]',c:['avoiding','avoid'],a:'avoid'}]},
+  {n:'80',t:'g',p:'34',prev:'In general, we tend to do things that bring us some kind of benefit or act in ways that help us avoid some kind of problem, discomfort, or disadvantage.',en:'We also tend to do [A] things (or stop doing things) that lead to problems, discomfort, or disadvantages, and we tend to avoid acting in ways that do not bring any benefit or reward.',blanks:[{l:'[A]',c:['fewer','less'],a:'fewer'}]},
+  {n:'81',t:'g',p:'34',prev:'In general, we tend to do things that bring us some kind of benefit or act in ways that help us avoid some kind of problem, discomfort, or disadvantage.',en:'We also tend to do fewer things (or stop [A] things) that lead to problems, discomfort, or disadvantages, and we tend to avoid acting in ways that do not bring any benefit or reward.',blanks:[{l:'[A]',c:['to do','doing'],a:'doing'}]},
+  {n:'82',t:'g',p:'34',prev:'In general, we tend to do things that bring us some kind of benefit or act in ways that help us avoid some kind of problem, discomfort, or disadvantage.',en:'We also tend to do fewer things (or stop doing things) that lead to problems, discomfort, or disadvantages, and we tend to avoid [A] in ways that do not bring any benefit or reward.',blanks:[{l:'[A]',c:['to act','acting'],a:'acting'}]},
+  {n:'83',t:'g',p:'35',prev:'',en:'[A] is evident through various case studies that adopting digital minimalism can lead to improved mental health outcomes.',blanks:[{l:'[A]',c:['It','This'],a:'It'}]},
+  {n:'84',t:'g',p:'35',prev:'It is evident through various case studies that adopting digital minimalism can lead to improved mental health outcomes.',en:'For instance, a study [A] by researchers at Stanford University found that participants who limited their use of social media and digital devices reported lower levels of stress, anxiety, and depression.',blanks:[{l:'[A]',c:['conducting','conducted'],a:'conducted'}]},
+  {n:'85',t:'g',p:'35',prev:'It is evident through various case studies that adopting digital minimalism can lead to improved mental health outcomes.',en:'For instance, a study conducted by researchers at Stanford University found that participants who limited their use of social media and digital devices [A] lower levels of stress, anxiety, and depression.',blanks:[{l:'[A]',c:['reporting','reported'],a:'reported'}]},
+  {n:'86',t:'g',p:'35',prev:'By reducing the constant stream of information and notifications, individuals were able to focus more on meaningful interactions and activities that promoted well-being.',en:'In another case, a corporate professional [A] with burnout and insomnia implemented digital minimalism techniques, such as setting boundaries for phone usage and practicing mindfulness.',blanks:[{l:'[A]',c:['struggling','struggled'],a:'struggling'}]},
+  {n:'87',t:'g',p:'35',prev:'By reducing the constant stream of information and notifications, individuals were able to focus more on meaningful interactions and activities that promoted well-being.',en:'In another case, a corporate professional struggling with burnout and insomnia [A] digital minimalism techniques, such as setting boundaries for phone usage and practicing mindfulness.',blanks:[{l:'[A]',c:['implementing','implemented'],a:'implemented'}]},
+  {n:'88',t:'g',p:'36',prev:'',en:'[A] the Ice Age, not only was the planet much colder, with ice sheets covering much of what we call the northern hemisphere today, but, crucially, it was much drier.',blanks:[{l:'[A]',c:['During','While'],a:'During'}]},
+  {n:'89',t:'g',p:'36',prev:'',en:'During the Ice Age, not only [A] much colder, with ice sheets covering much of what we call the northern hemisphere today, but, crucially, it was much drier.',blanks:[{l:'[A]',c:['the planet was','was the planet'],a:'was the planet'}]},
+  {n:'90',t:'g',p:'36',prev:'',en:'During the Ice Age, not only was the planet [A] colder, with ice sheets covering much of what we call the northern hemisphere today, but, crucially, it was much drier.',blanks:[{l:'[A]',c:['much','very'],a:'much'}]},
+  {n:'91',t:'g',p:'36',prev:'',en:'During the Ice Age, not only was the planet much colder, with ice sheets [A] much of what we call the northern hemisphere today, but, crucially, it was much drier.',blanks:[{l:'[A]',c:['covering','covered'],a:'covering'}]},
+  {n:'92',t:'g',p:'36',prev:'',en:'During the Ice Age, not only was the planet much colder, with ice sheets covering much of what we call the northern hemisphere today, but, crucially, it was [A] drier.',blanks:[{l:'[A]',c:['much','very'],a:'much'}]},
+  {n:'93',t:'g',p:'36',prev:'In Ireland, we often associate the cold with the wet but if it is really cold, there is far less evaporation, fewer clouds, and less rain.',en:'In Ireland, we often associate the cold with the wet but if it is really cold, there is [A] less evaporation, fewer clouds, and less rain.',blanks:[{l:'[A]',c:['far','very'],a:'far'}]},
+  {n:'94',t:'g',p:'36',prev:'In Ireland, we often associate the cold with the wet but if it is really cold, there is far less evaporation, fewer clouds, and less rain.',en:'if it is really cold, there is far less evaporation, [A] clouds, and less rain.',blanks:[{l:'[A]',c:['fewer','less'],a:'fewer'}]},
+  {n:'95',t:'g',p:'36',prev:'In Ireland, we often associate the cold with the wet but if it is really cold, there is far less evaporation, fewer clouds, and less rain.',en:'Our world in the Ice Age was cold and dry, [A] it was difficult for plants to grow.',blanks:[{l:'[A]',c:['meaning','meant'],a:'meaning'}]},
+  {n:'96',t:'g',p:'36',prev:'In this type of climate, farming isn\'t an option: it\'s too risky to depend on any one piece of land to produce the energy you need.',en:'As the temperature [A] and the ice caps melted, we experienced a sudden explosion of life.',blanks:[{l:'[A]',c:['rose','raised'],a:'rose'}]},
+  {n:'97',t:'g',p:'36',prev:'As the temperature rose and the ice caps melted, we experienced a sudden explosion of life.',en:'The world got warmer and wetter, and people started to live around places [A] they could make food grow most intensively.',blanks:[{l:'[A]',c:['where','which'],a:'where'}]},
+  {n:'98',t:'g',p:'36',prev:'As the temperature rose and the ice caps melted, we experienced a sudden explosion of life.',en:'The world got warmer and wetter, and people started to live around places where they could make food [A] most intensively.',blanks:[{l:'[A]',c:['grow','growing'],a:'grow'}]},
+  {n:'99',t:'g',p:'36',prev:'The world got warmer and wetter, and people started to live around places where they could make food grow most intensively.',en:'This didn\'t happen overnight; it probably took thousands of years, with hunter-gatherers [A] and hunting, while doing a little side hustle in farming.',blanks:[{l:'[A]',c:['foraging','foraged'],a:'foraging'}]},
+  {n:'100',t:'g',p:'36',prev:'The world got warmer and wetter, and people started to live around places where they could make food grow most intensively.',en:'it probably took thousands of years, with hunter-gatherers foraging and [A], while doing a little side hustle in farming.',blanks:[{l:'[A]',c:['hunting','hunted'],a:'hunting'}]},
+  {n:'101',t:'g',p:'36',prev:'The world got warmer and wetter, and people started to live around places where they could make food grow most intensively.',en:'it probably took thousands of years, with hunter-gatherers foraging and hunting, [A] doing a little side hustle in farming.',blanks:[{l:'[A]',c:['during','while'],a:'while'}]},
+  {n:'102',t:'g',p:'37',prev:'',en:'The big difference between working and long-term memory is [A] we are explicitly aware of the information in working memory, but we are not able to directly access the information in our long-term memory.',blanks:[{l:'[A]',c:['that','what'],a:'that'}]},
+  {n:'103',t:'g',p:'37',prev:'We access long-term memory by bringing the information into working memory.',en:'For example, right now you are not aware of all the actors you [A].',blanks:[{l:'[A]',c:['have ever been seen','have ever seen'],a:'have ever seen'}]},
+  {n:'104',t:'g',p:'37',prev:'They are stored in your long-term memory outside your consciousness.',en:'However, if I [A] you to list all the actors, you would use your working memory to retrieve them one by one and reel them off.',blanks:[{l:'[A]',c:['asking','asked'],a:'asked'}]},
+  {n:'105',t:'g',p:'37',prev:'They are stored in your long-term memory outside your consciousness.',en:'However, if I asked you to list all the actors, you would use your working memory to retrieve them one by one and [A].',blanks:[{l:'[A]',c:['reel off them','reel them off'],a:'reel them off'}]},
+  {n:'106',t:'g',p:'37',prev:'You might try to visualize a large group of them.',en:'But you still would only be aware of [A] actors at any one time.',blanks:[{l:'[A]',c:['a few','a little'],a:'a few'}]},
+  {n:'107',t:'g',p:'38',prev:'',en:'If you gesture while [A] an event, do you think you\'ll be able to recall that event better than if you don\'t gesture?',blanks:[{l:'[A]',c:['describing','described'],a:'describing'}]},
+  {n:'108',t:'g',p:'38',prev:'If you gesture while describing an event, do you think you\'ll be able to recall that event better than if you don\'t gesture?',en:'We had adults [A] videos of toy objects, animals, and people performing various, sometimes odd, actions: a chicken sliding to a policeman, a jogger bending down to touch his toes, a fence swinging shut on its own.',blanks:[{l:'[A]',c:['watching','watch'],a:'watch'}]},
+  {n:'109',t:'g',p:'38',prev:'If you gesture while describing an event, do you think you\'ll be able to recall that event better than if you don\'t gesture?',en:'We had adults watch videos of toy objects, animals, and people [A] various, sometimes odd, actions: a chicken sliding to a policeman, a jogger bending down to touch his toes, a fence swinging shut on its own.',blanks:[{l:'[A]',c:['performing','performed'],a:'performing'}]},
+  {n:'110',t:'g',p:'38',prev:'If you gesture while describing an event, do you think you\'ll be able to recall that event better than if you don\'t gesture?',en:'We had adults watch videos of toy objects, animals, and people performing various, sometimes odd, actions: a chicken sliding to a policeman, a jogger bending down to touch his toes, a fence swinging [A] on its own.',blanks:[{l:'[A]',c:['shut','shutting'],a:'shut'}]},
+  {n:'111',t:'g',p:'38',prev:'We then tested the adults\' memories of these events immediately after the descriptions and three weeks later.',en:'Adults who were told [A] while describing the events remembered more than adults who were told not to gesture, particularly several weeks later.',blanks:[{l:'[A]',c:['to gesture','gesturing'],a:'to gesture'}]},
+  {n:'112',t:'g',p:'38',prev:'We then tested the adults\' memories of these events immediately after the descriptions and three weeks later.',en:'Adults who were told to gesture while [A] the events remembered more than adults who were told not to gesture, particularly several weeks later.',blanks:[{l:'[A]',c:['describing','described'],a:'describing'}]},
+  {n:'113',t:'g',p:'38',prev:'We then tested the adults\' memories of these events immediately after the descriptions and three weeks later.',en:'Adults who were told to gesture while describing the events remembered more than adults who were told not [A], particularly several weeks later.',blanks:[{l:'[A]',c:['to gesture','gesturing'],a:'to gesture'}]},
+  {n:'114',t:'g',p:'38',prev:'Adults who were told to gesture while describing the events remembered more than adults who were told not to gesture, particularly several weeks later.',en:'To see [A] we\'d get the same effects if people gestured on their own, we did the study again, but this time we gave the adults no instructions about gesture.',blanks:[{l:'[A]',c:['if','that'],a:'if'}]},
+  {n:'115',t:'g',p:'38',prev:'To see if we\'d get the same effects if people gestured on their own, we did the study again, but this time we gave the adults no instructions about gesture.',en:'We found the same patterns: people remembered items [A] they had gestured spontaneously better than items on which they had not gestured.',blanks:[{l:'[A]',c:['which','on which'],a:'on which'}]},
+  {n:'116',t:'g',p:'38',prev:'To see if we\'d get the same effects if people gestured on their own, we did the study again, but this time we gave the adults no instructions about gesture.',en:'We found the same patterns: people remembered items on which they had gestured spontaneously better than items [A] they had not gestured.',blanks:[{l:'[A]',c:['which','on which'],a:'on which'}]},
+  {n:'117',t:'g',p:'38',prev:'We found the same patterns: people remembered items on which they had gestured spontaneously better than items on which they had not gestured.',en:'Producing gesture along with speech makes the information [A] in that speech memorable.',blanks:[{l:'[A]',c:['encoding','encoded'],a:'encoded'}]},
+  {n:'118',t:'g',p:'38',prev:'We found the same patterns: people remembered items on which they had gestured spontaneously better than items on which they had not gestured.',en:'Producing gesture along with speech makes the information encoded in that speech [A].',blanks:[{l:'[A]',c:['memorable','memorably'],a:'memorable'}]},
+  {n:'119',t:'g',p:'39',prev:'Trees play a huge role in the carbon cycle.',en:'They convert the CO2 in the air to oxygen through the process of photosynthesis, and consequently, they are [A] as a natural regulator of carbon dioxide.',blanks:[{l:'[A]',c:['viewing','viewed'],a:'viewed'}]},
+  {n:'120',t:'g',p:'39',prev:'The existence of a larger amount of trees will no doubt lead to the reduced presence of carbon dioxide in the atmosphere and the increased existence of oxygen.',en:'Unfortunately, deforestation is preventing this process [A] fully accomplished.',blanks:[{l:'[A]',c:['from being','to be'],a:'from being'}]},
+  {n:'121',t:'g',p:'39',prev:'Unfortunately, deforestation is preventing this process from being fully accomplished.',en:'And with half of the Earth\'s forests gone, the amount of carbon dioxide is progressively [A].',blanks:[{l:'[A]',c:['rising','risen'],a:'rising'}]},
+  {n:'122',t:'g',p:'39',prev:'And with half of the Earth\'s forests gone, the amount of carbon dioxide is progressively rising.',en:'With more carbon dioxide in the atmosphere, more of the sun\'s radiation is being reflected back to Earth instead of being released into space, and this is [A] the planet\'s average temperature to rise.',blanks:[{l:'[A]',c:['causing','caused'],a:'causing'}]},
+  {n:'123',t:'g',p:'39',prev:'And with half of the Earth\'s forests gone, the amount of carbon dioxide is progressively rising.',en:'more of the sun\'s radiation is being reflected back to Earth instead of being released into space, and this is causing the planet\'s average temperature to [A].',blanks:[{l:'[A]',c:['rise','raise'],a:'rise'}]},
+  {n:'124',t:'g',p:'40',prev:'We go out in the world every day and make decisions about what is safe or not and what is appropriate or not.',en:'It is [A] psychologist Joseph LeDoux has suggested is an unconscious "danger detector" that determines whether or not something or someone is safe before we can even begin to consciously make a determination.',blanks:[{l:'[A]',c:['that','what'],a:'what'}]},
+  {n:'125',t:'g',p:'40',prev:'It is what psychologist Joseph LeDoux has suggested is an unconscious "danger detector" that determines whether or not something or someone is safe before we can even begin to consciously make a determination.',en:'When the object, animal, or person is [A] to be dangerous, a fear response, which has been called "fight or flight," occurs.',blanks:[{l:'[A]',c:['assessing','assessed'],a:'assessed'}]},
+  {n:'126',t:'g',p:'40',prev:'It is what psychologist Joseph LeDoux has suggested is an unconscious "danger detector" that determines whether or not something or someone is safe before we can even begin to consciously make a determination.',en:'When the object, animal, or person is assessed to be dangerous, a fear response, [A] has been called "fight or flight," occurs.',blanks:[{l:'[A]',c:['that','which'],a:'which'}]},
+  {n:'127',t:'g',p:'40',prev:'It is what psychologist Joseph LeDoux has suggested is an unconscious "danger detector" that determines whether or not something or someone is safe before we can even begin to consciously make a determination.',en:'When the object, animal, or person is assessed to be dangerous, a fear response, which has been [A] "fight or flight," occurs.',blanks:[{l:'[A]',c:['calling','called'],a:'called'}]},
+  {n:'128',t:'g',p:'40',prev:'On a conscious level we may correct a mistake in this "danger detector" when we notice it, but often, of course, we simply begin to generate reasons for why it was accurate in the first place.',en:'We are generally [A] that our decisions are "rational," but in reality, most human decisions are made emotionally, and then we collect or generate the facts to justify these decisions.',blanks:[{l:'[A]',c:['convincing','convinced'],a:'convinced'}]},
+  {n:'129',t:'g',p:'40',prev:'On a conscious level we may correct a mistake in this "danger detector" when we notice it, but often, of course, we simply begin to generate reasons for why it was accurate in the first place.',en:'We are generally convinced that our decisions are "rational," but in reality, most human decisions are made [A], and then we collect or generate the facts to justify these decisions.',blanks:[{l:'[A]',c:['emotional','emotionally'],a:'emotionally'}]},
+  {n:'130',t:'g',p:'41-42',prev:'Commercial businesses aim for predictability and certainty, especially when it comes to product quality.',en:'But predictability and certainty are not always [A] in the sporting world, especially when it comes to the delivery of professional sport competitions.',blanks:[{l:'[A]',c:['valuing','valued'],a:'valued'}]},
+  {n:'131',t:'g',p:'41-42',prev:'Sport events actually depend on that unpredictability in order to attract people to the game.',en:'When the results of games [A], attendances at sporting contests are likely to be higher, as are the profits of leagues.',blanks:[{l:'[A]',c:['cannot predict','cannot be predicted'],a:'cannot be predicted'}]},
+  {n:'132',t:'g',p:'41-42',prev:'Sport events actually depend on that unpredictability in order to attract people to the game.',en:'When the results of games cannot be predicted, attendances at sporting contests are likely to be higher, as [A] the profits of leagues.',blanks:[{l:'[A]',c:['are','do'],a:'are'}]},
+  {n:'133',t:'g',p:'41-42',prev:'However, the lack of predictability also leads to significant variability in the quality of sporting performances.',en:'Many factors can contribute to the variability of the sport product, [A] the weather, player injuries, the venue, the quality of the opponents, the closeness of the scores and even the size of the crowd.',blanks:[{l:'[A]',c:['including','included'],a:'including'}]},
+  {n:'134',t:'g',p:'41-42',prev:'Many factors can contribute to the variability of the sport product, including the weather, player injuries, the venue, the quality of the opponents, the closeness of the scores and even the size of the crowd.',en:'A cricket match can be exhilarating, [A] or even frustrating, but fans still have to pay the same price.',blanks:[{l:'[A]',c:['boring','bored'],a:'boring'}]},
+  {n:'135',t:'g',p:'41-42',prev:'Many factors can contribute to the variability of the sport product, including the weather, player injuries, the venue, the quality of the opponents, the closeness of the scores and even the size of the crowd.',en:'A cricket match can be exhilarating, boring or even [A], but fans still have to pay the same price.',blanks:[{l:'[A]',c:['frustrating','frustrated'],a:'frustrating'}]},
+  {n:'136',t:'g',p:'41-42',prev:'A cricket match can be exhilarating, boring or even frustrating, but fans still have to pay the same price.',en:'Sport marketers may attempt to overcome this by \'improving\' the product in systematic ways, such as including a star player, offering premium seating or [A] other forms of entertainment and inviting facilities.',blanks:[{l:'[A]',c:['provide','providing'],a:'providing'}]},
+  {n:'137',t:'g',p:'41-42',prev:'Sport marketers may attempt to overcome this by \'improving\' the product in systematic ways, such as including a star player, offering premium seating or providing other forms of entertainment and inviting facilities.',en:'The uncertain nature of sport contests [A] just one element of a total experience, although it is an important element for financial success.',blanks:[{l:'[A]',c:['are','is'],a:'is'}]},
+  {n:'138',t:'g',p:'43-45',prev:'Emma was a talented vocalist but struggled to gain recognition.',en:'Lisa, [A] went to the same high school with her, had quickly become famous with powerful performances.',blanks:[{l:'[A]',c:['that','who'],a:'who'}]},
+  {n:'139',t:'g',p:'43-45',prev:'Emma was a talented vocalist but struggled to gain recognition.',en:'Lisa, who went to the same high school with her, [A] quickly become famous with powerful performances.',blanks:[{l:'[A]',c:['having','had'],a:'had'}]},
+  {n:'140',t:'g',p:'43-45',prev:'Lisa, who went to the same high school with her, had quickly become famous with powerful performances.',en:'Emma felt jealous [A] Lisa\'s success.',blanks:[{l:'[A]',c:['watching','watched'],a:'watching'}]},
+  {n:'141',t:'g',p:'43-45',prev:'One day, Emma decided to enter a major vocal competition in the capital city.',en:'She spent months [A] her masterpiece of a performance, hoping this would finally be her opportunity to shine.',blanks:[{l:'[A]',c:['prepare','preparing'],a:'preparing'}]},
+  {n:'142',t:'g',p:'43-45',prev:'One day, Emma decided to enter a major vocal competition in the capital city.',en:'She spent months preparing her masterpiece of a performance, [A] this would finally be her opportunity to shine.',blanks:[{l:'[A]',c:['hoping','hoped'],a:'hoping'}]},
+  {n:'143',t:'g',p:'43-45',prev:'When the competition day arrived, Emma felt nervous.',en:'[A] into the concert hall, Emma saw a large audience cheering for Lisa.',blanks:[{l:'[A]',c:['Walking','Walked'],a:'Walking'}]},
+  {n:'144',t:'g',p:'43-45',prev:'When the competition day arrived, Emma felt nervous.',en:'Walking into the concert hall, Emma saw a large audience [A] for Lisa.',blanks:[{l:'[A]',c:['to cheer','cheering'],a:'cheering'}]},
+  {n:'145',t:'g',p:'43-45',prev:'Walking into the concert hall, Emma saw a large audience cheering for Lisa.',en:'She couldn\'t help but [A] herself to Lisa.',blanks:[{l:'[A]',c:['to compare','compare'],a:'compare'}]},
+  {n:'146',t:'g',p:'43-45',prev:'She couldn\'t help but compare herself to Lisa.',en:'On her turn, Emma performed with all her heart, [A] her months of preparation into every note.',blanks:[{l:'[A]',c:['pouring','poured'],a:'pouring'}]},
+  {n:'147',t:'g',p:'43-45',prev:'She said, "Your hard work and dedication really paid off. I\'m so happy for you."',en:'She didn\'t seem [A] by the results.',blanks:[{l:'[A]',c:['bothering','bothered'],a:'bothered'}]},
+  {n:'148',t:'g',p:'43-45',prev:'Lisa added, "I\'ve always been moved by your effort and have been supporting you all along."',en:'Lisa added, "I\'ve always been moved by your effort and have been [A] you all along."',blanks:[{l:'[A]',c:['supporting','supported'],a:'supporting'}]},
+  {n:'149',t:'g',p:'43-45',prev:'Lisa added, "I\'ve always been moved by your effort and have been supporting you all along."',en:'These words made Emma [A] embarrassed at her jealousy.',blanks:[{l:'[A]',c:['to feel','feel'],a:'feel'}]},
+  {n:'150',t:'g',p:'43-45',prev:'Lisa added, "I\'ve always been moved by your effort and have been supporting you all along."',en:'These words made Emma feel [A] at her jealousy.',blanks:[{l:'[A]',c:['embarrassing','embarrassed'],a:'embarrassed'}]}
+];
+
+const TOTAL=30, CUTLINE=3;
+const T_G=10,T_B=10,T_O=30,CIRCUM=2*Math.PI*20;
+const STORAGE_KEY='quiz_history_grammar0606';
+let questions=[],idx=0,answers={},timeouts={},screen='intro';
+let timerSec=5,timerInterval=null,advancing=false;
+let orderPlaced=[],orderAvail=[];
+const ALL_PASSAGES=(function(){const seen=[];const s=new Set();ALL_Q.forEach(q=>{if(q.p&&!s.has(q.p)){s.add(q.p);seen.push(q.p);}});return seen;})();
+let selectedPassages=new Set(ALL_PASSAGES);
+let SESSION_TOTAL=TOTAL,SESSION_CUT=CUTLINE;
+
+function loadHistory(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}catch{return[];}}
+function saveHistory(c,t,cl,wi){
+  const h=loadHistory();
+  h.unshift({date:new Date().toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),correct:c,total:t,cutline:cl,pct:Math.round((c/t)*100),pass:c>=cl,wrongs:wi});
+  if(h.length>20)h.pop();
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(h));}catch{}
+}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function getTime(q){return q.t==='o'?T_O:q.t==='b'?T_B:q.t==='w'?T_G:T_G;}
+function start(){window.__reSent=false;let pool=ALL_Q.filter(q=>!q.p||selectedPassages.has(q.p));if(pool.length===0)pool=ALL_Q.slice();const take=Math.min(TOTAL,pool.length);questions=shuffle(pool).slice(0,take);SESSION_TOTAL=questions.length;SESSION_CUT=Math.max(1,Math.round(SESSION_TOTAL*0.1));idx=0;answers={};timeouts={};screen='quiz';advancing=false;initOrder();startTimer();render();}
+function initOrder(){const q=questions[idx];if(q&&q.t==='o'){orderAvail=shuffle([...q.ws]);orderPlaced=[];}}
+function startTimer(){clearInterval(timerInterval);timerSec=getTime(questions[idx]);timerInterval=setInterval(()=>{timerSec--;updateTimerUI();if(timerSec<=0)onTimeout();},1000);}
+function updateTimerUI(){
+  const ring=document.querySelector('.ring-fill'),num=document.querySelector('.timer-num'),wrap=document.querySelector('.tw-inner');
+  if(!ring||!num)return;
+  const mx=getTime(questions[idx]);
+  ring.style.strokeDashoffset=CIRCUM*(1-(timerSec/mx));
+  num.textContent=timerSec;
+  if(wrap)wrap.className='tw-inner'+(timerSec<=Math.ceil(mx*.12)?'td':timerSec<=Math.ceil(mx*.3)?'tw':'');
+}
+function onTimeout(){if(advancing)return;clearInterval(timerInterval);timeouts[idx]=true;answers[idx]='__timeout__';advancing=true;render();setTimeout(()=>{advancing=false;advance();},1300);}
+function advance(){if(idx<SESSION_TOTAL-1){advancing=false;idx++;initOrder();startTimer();render();}else{clearInterval(timerInterval);screen='result';render();}}
+function isCorrect(q,qi){
+  const a=answers[qi];if(!a||a==='__timeout__')return false;
+  if(q.t==='g')return q.blanks.every((_,bi)=>answers[`${qi}_${bi}`]===q.blanks[bi].a);
+  if(q.t==='b')return a.trim().toLowerCase()===q.a.toLowerCase();
+  if(q.t==='w')return a===q.a;
+  if(q.t==='o')return a.trim().toLowerCase().replace(/[.,!?'"]/g,'')===q.a.trim().toLowerCase().replace(/[.,!?'"]/g,'');
+  return false;
+}
+function scoreQ(){return questions.reduce((c,q,qi)=>isCorrect(q,qi)?c+1:c,0);}
+function tLabel(t){return t==='g'?'어법 선택':t==='b'?'빈칸 완성':t==='w'?'어휘 선택':'어순 배열';}
+function tCls(t){return t==='g'?'tb-g':t==='b'?'tb-b':t==='w'?'tb-w':'tb-o';}
+function tTime(t){return (t==='o'?T_O:t==='b'?T_B:t==='w'?T_G:T_G)+'초';}
+
+function render(){const app=document.getElementById('app');if(screen==='intro')app.innerHTML=renderIntro();else if(screen==='quiz')app.innerHTML=renderQuiz();else app.innerHTML=renderResult();attachEvents();}
+
+function renderIntro(){
+  const _present=new Set(ALL_Q.map(q=>q.t));const types=['g','b','o','w'].filter(t=>_present.has(t)),dots={g:'#185FA5',b:'#6B3FA0',o:'#BA7517',w:'#1D9E75'};
+  const hist=loadHistory();
+  const histHtml=hist.length===0?`<div class="hist-empty">아직 풀이 기록이 없어요</div>`
+    :hist.map((h,hi)=>{
+      const wh=(h.wrongs&&h.wrongs.length>0)?h.wrongs.map(w=>`<div class="hd-item ${w.isTO?'hd-to':'hd-ng'}"><div class="hd-qnum">${w.n} &nbsp;<span class="type-badge ${w.tcls}" style="font-size:10px;padding:2px 7px;">${w.tlbl}</span>${w.isTO?' ⏰':''}</div>${w.en?`<div class="hd-en">${w.en}</div>`:''}<div class="hd-tags"><span class="tag tag-ng">${w.isTO?'시간초과':'입력: '+w.ua}</span><span class="tag tag-ok">정답: ${w.ans}</span></div></div>`).join(''):`<div style="font-size:12px;color:var(--hint);text-align:center;padding:8px 0;">오답 없음 🎉</div>`;
+      return `<div class="hist-item" data-hi="${hi}"><div class="hist-top"><div class="hist-left"><div class="hist-date">${h.date}</div><div class="hist-score ${h.pass?'pass':'fail'}">${h.correct} / ${h.total}</div><div class="hist-bar-wrap"><div class="hist-bar" style="width:${h.pct}%;background:${h.pass?'var(--green)':'var(--red)'}"></div></div><div class="hist-pct">정답률 ${h.pct}%</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span class="hist-badge ${h.pass?'hb-pass':'hb-fail'}">${h.pass?'합격':'불합격'}</span><span style="font-size:11px;color:var(--muted);" class="hist-toggle-txt">오답 보기 ▼</span></div></div><div class="hist-detail" id="hd-${hi}">${wh}</div></div>`;
+    }).join('');
+  return `<div class="intro-box">
+  <div class="re-logo"><span class="re-mark"><span>RE</span></span><span class="re-name"><b>리드림영어학원</b><small>RE:DREAM ENGLISH</small></span></div>
+  <div class="intro-logo">고1 모의고사 · 어법선택</div>
+  <div class="intro-title">2026년 6월 어법선택</div>
+  <div class="intro-sub">고1 모의고사 WORKBOOK (4) · 18~45번 어법 · 지문 범위를 골라 풀어보세요</div>
+  <div class="type-legend">${types.map(t=>`<span class="type-badge ${tCls(t)}">${tLabel(t)}</span>`).join('')}</div>
+<div class="range-section"><div class="range-head"><span class="range-title">📑 지문 범위 선택</span><div class="range-actions"><button class="range-btn" id="range-all">전체</button><button class="range-btn" id="range-none">해제</button></div></div><div class="range-grid">${ALL_PASSAGES.map(p=>`<div class="range-chip ${selectedPassages.has(p)?'on':''}" data-p="${p}">${p}</div>`).join('')}</div><div class="range-info" id="range-info"></div></div>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-num" id="info-take">${Math.min(TOTAL,countSelectedQuestions())}</div><div class="info-lbl">출제 문항</div></div>
+    <div class="info-card"><div class="info-num" id="info-cut">${Math.max(1,Math.round(Math.min(TOTAL,countSelectedQuestions())*0.1))}개</div><div class="info-lbl">합격 커트라인</div></div>
+    <div class="info-card"><div class="info-num">${types.length}가지</div><div class="info-lbl">문제 유형</div></div>
+  </div>
+  <div class="time-grid">${types.map(t=>`<div class="time-card"><div class="time-dot" style="background:${dots[t]}"></div><div><div class="time-lbl">${tLabel(t)}</div><div class="time-val">제한 ${tTime(t)}</div></div></div>`).join('')}</div>
+  <button class="start-btn" id="start-btn">시작하기</button>
+  <div class="hist-section"><div class="hist-title"><span>📋 이전 풀이 기록 (최대 20회)</span>${hist.length>0?`<button class="hist-clear" id="hist-clear">기록 삭제</button>`:''}</div>${histHtml}</div>
+</div>`;
+}
+
+function renderQuiz(){
+  const q=questions[idx],mx=getTime(q),pct=Math.round((idx/SESSION_TOTAL)*100);
+  const offset=CIRCUM*(1-(timerSec/mx)),twCls=timerSec<=Math.ceil(mx*.12)?'td':timerSec<=Math.ceil(mx*.3)?'tw':'';
+  const isTO=timeouts[idx];
+  let enHtml=q.en||'';
+  if(q.t==='g'&&q.blanks)q.blanks.forEach(b=>{enHtml=enHtml.replace(b.l,`<span class="blank-tag">${b.l}</span>`);});
+  if(q.t==='w')enHtml=enHtml.replace('[A]','<span class="blank-tag" style="letter-spacing:1px">______</span>');
+  const curBi=q.t==='g'?q.blanks.findIndex((_,bi)=>answers[`${idx}_${bi}`]===undefined):-1;
+  const b=curBi>=0?q.blanks[curBi]:null;
+  let body='';
+  if(isTO){
+    const ans=q.t==='g'?q.blanks.map(x=>x.a).join(' / '):q.a;
+    body=`<div class="timeout-msg">⏰ 시간 초과! &nbsp;정답: <strong>${ans}</strong></div>`;
+  } else if(q.t==='g'&&b){
+    body=`<div class="q-sub">${b.l} 중 알맞은 것은?</div><div class="choices">${b.c.map(c=>`<button class="choice-btn" data-t="g" data-bi="${curBi}" data-ch="${c}">${c}</button>`).join('')}</div>`;
+  } else if(q.t==='b'&&!answers[idx]){
+    const prevHtmlB=q.prev?`<div style="font-size:13px;color:var(--muted);background:var(--bg);border-radius:var(--rs);padding:8px 12px;margin-bottom:10px;line-height:1.6;border-left:3px solid var(--green)"><span style="font-size:10px;font-weight:800;color:var(--green);display:block;margin-bottom:2px">앞 문장</span>${q.prev}</div>`:'';
+    body=`${prevHtmlB}<div class="blank-input-wrap"><input class="blank-input" id="blank-inp" type="text" placeholder="영어로 입력하세요" autocomplete="off" autocorrect="off" spellcheck="false"><button class="submit-btn" id="blank-sub">확인</button></div>`;
+  } else if(q.t==='b'&&answers[idx]){
+    const ok=answers[idx].trim().toLowerCase()===q.a.toLowerCase();
+    body=`<div class="answer-reveal ${ok?'ar-ok':'ar-ng'}">${ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+q.a+'</strong>'}</div>`;
+  } else if(q.t==='o'&&!answers[idx]){
+    const ph=orderPlaced.length>0?orderPlaced.map((w,i)=>`<span class="word-chip wc-placed" data-pi="${i}">${w}</span>`).join(''):`<span style="font-size:12px;color:var(--hint)">단어를 클릭해서 순서대로 배열하세요</span>`;
+    const ah=orderAvail.map((w,i)=>`<span class="word-chip wc-avail" data-ai="${i}">${w}</span>`).join('');
+    const prevHtml=q.prev?`<div style="font-size:13px;color:var(--muted);background:var(--bg);border-radius:var(--rs);padding:8px 12px;margin-bottom:10px;line-height:1.6;border-left:3px solid var(--green)"><span style="font-size:10px;font-weight:800;color:var(--green);display:block;margin-bottom:2px">앞 문장</span>${q.prev}</div>`:'';
+    body=`${prevHtml}<div class="order-area-lbl">배열 순서</div><div class="order-area ${orderPlaced.length>0?'filled':''}">${ph}</div><div class="order-area-lbl" style="margin-top:10px;">단어 목록</div><div class="order-area">${ah}</div><button class="order-check-btn" id="order-check" ${orderPlaced.length===0?'disabled':''}>정답 확인</button>`;
+  } else if(q.t==='o'&&answers[idx]){
+    const ok=isCorrect(q,idx);
+    body=`<div class="answer-reveal ${ok?'ar-ok':'ar-ng'}">${ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+q.a+'</strong>'}</div>`;
+  } else if(q.t==='w'&&!answers[idx]){
+    body=`<div class="q-sub">${q.pick==='right'?'문맥상 알맞은 것을 고르세요':'문맥상 어색한(알맞지 않은) 것을 고르세요'}</div><div class="choices">${q.ws.map(c=>`<button class="choice-btn" data-t="w" data-bi="0" data-ch="${c}">${c}</button>`).join('')}</div>`;
+  } else if(q.t==='w'&&answers[idx]){
+    const ok=isCorrect(q,idx);
+    body=`<div class="answer-reveal ${ok?'ar-ok':'ar-ng'}">${ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+q.a+'</strong>'}</div>`;
+  }
+  return `<div class="hd-row"><div class="quiz-counter">문항 ${idx+1} / ${SESSION_TOTAL}</div><div class="cutline-chip">커트라인 ${SESSION_CUT}개</div></div>
+<div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+<div class="timer-row"><div class="timer-block"><div class="timer-lbl">남은시간</div>
+<div class="tw-inner ${twCls}"><div class="timer-ring"><svg width="52" height="52" viewBox="0 0 52 52"><circle class="ring-bg" cx="26" cy="26" r="20"/><circle class="ring-fill" cx="26" cy="26" r="20" stroke-dasharray="${CIRCUM}" stroke-dashoffset="${offset}"/></svg><div class="timer-num">${timerSec}</div></div></div></div></div>
+<div class="q-card">
+  <div class="q-num">${q.n} &nbsp;<span class="type-badge ${tCls(q.t)}">${tLabel(q.t)}</span></div>
+  ${enHtml?`<div class="q-en">${enHtml}</div>`:''}
+  ${q.t==='o'?`<div class="q-sub">단어를 올바른 순서로 배열하세요</div>`:''}
+  ${body}
+</div>`;
+}
+
+function renderResult(){
+  const correct=scoreQ(),toCount=Object.keys(timeouts).length,pass=correct>=SESSION_CUT;
+  const pct=Math.round((correct/SESSION_TOTAL)*100),emoji=pass?(correct===SESSION_TOTAL?'🎉':'👍'):(correct>=Math.ceil(SESSION_TOTAL*.7)?'💪':'📚');
+  // 실제 출제된 지문(범위) 계산 - ALL_PASSAGES 순서 유지
+  const _usedSet=new Set(questions.map(q=>q.p).filter(Boolean));
+  const usedPassages=ALL_PASSAGES.filter(p=>_usedSet.has(p));
+  const selectedCount=(typeof selectedPassages!=='undefined')?selectedPassages.size:usedPassages.length;
+  const rangeHtml=usedPassages.length>0?`<div class="result-range"><div class="result-range-lbl">📑 포함된 지문 (${usedPassages.length}개)</div><div class="result-range-chips">${usedPassages.map(p=>`<span class="rr-chip">${p}번</span>`).join('')}</div>${selectedCount>usedPassages.length?`<div class="result-range-note">* 선택한 ${selectedCount}개 지문 중 ${usedPassages.length}개 지문에서 ${SESSION_TOTAL}문항이 출제되었습니다</div>`:''}</div>`:'';
+  const wrongIdxs=questions.map((_,qi)=>qi).filter(qi=>!isCorrect(questions[qi],qi));
+  const wrongItems=wrongIdxs.map(qi=>{
+    const q=questions[qi],isTO=!!timeouts[qi];
+    const ans=q.t==='g'?q.blanks.map(x=>x.a).join(' / '):q.a;
+    const ua=q.t==='g'?q.blanks.map((_,bi)=>{const s=answers[`${qi}_${bi}`];return(!s||s==='__timeout__')?'시간초과':s;}).join(' / '):(!answers[qi]||answers[qi]==='__timeout__'?'시간초과':answers[qi]);
+    return{n:q.n,t:q.t,tlbl:tLabel(q.t),tcls:tCls(q.t),en:q.en||'',ans,ua,isTO};
+  });
+  saveHistory(correct,SESSION_TOTAL,SESSION_CUT,wrongItems);
+  try {
+    if (!window.__reSent) {
+      window.__reSent = true;
+      var reDetail = questions.map(function(q, qi){
+        var isTO = !!timeouts[qi];
+        var ans = q.t==='g' ? q.blanks.map(function(x){return x.a;}).join(' / ') : q.a;
+        var ua  = q.t==='g'
+          ? q.blanks.map(function(_,bi){var s=answers[qi+'_'+bi]; return (!s||s==='__timeout__')?'시간초과':s;}).join(' / ')
+          : (!answers[qi]||answers[qi]==='__timeout__' ? '시간초과' : answers[qi]);
+        return { no:q.n, your:ua, answer:ans, isCorrect:isCorrect(q, qi) };
+      });
+      parent.postMessage({
+        source: 'reword-material',
+        type: 'result',
+        correct: correct,
+        total: SESSION_TOTAL,
+        detail: reDetail
+      }, '*');
+    }
+  } catch(e) {}
+
+  return `<div class="result-card"><div class="result-emoji">${emoji}</div><div class="result-score ${pass?'score-pass':'score-fail'}">${correct} / ${SESSION_TOTAL}</div><div class="result-badge ${pass?'badge-pass':'badge-fail'}">${pass?'합격 ✓':'불합격 ✗'} · 커트라인 ${SESSION_CUT}개</div><div class="result-pct">정답률 ${pct}%</div>${rangeHtml}<div class="stat-row"><div class="stat-card"><div class="stat-num s-ok">${correct}</div><div class="stat-lbl">정답</div></div><div class="stat-card"><div class="stat-num s-ng">${SESSION_TOTAL-correct-toCount}</div><div class="stat-lbl">오답</div></div><div class="stat-card"><div class="stat-num s-to">${toCount}</div><div class="stat-lbl">시간초과</div></div></div><button class="retry-btn" id="retry-btn">다시 풀기</button></div><div class="re-foot"><b>RE:</b> 리드림영어학원 · REDREAM ENGLISH</div>
+${`<div class="review-title">전체 문항 (${SESSION_TOTAL}개)</div><div class="review-allnote">맞은 문항 ✓ / 틀린 문항 ✗ — 질문, 내 답, 정답을 확인하세요</div>`+questions.map((q,qi)=>{const isTO=!!timeouts[qi];const ok=isCorrect(q,qi);const ans=q.t==='g'?q.blanks.map(x=>x.a).join(' / '):q.a;const ua=q.t==='g'?q.blanks.map((_,bi)=>{const s=answers[`${qi}_${bi}`];return(!s||s==='__timeout__')?'—':s;}).join(' / '):(!answers[qi]||answers[qi]==='__timeout__'?'—':answers[qi]);let enHtml=q.en||'';if(q.t==='g'&&q.blanks)q.blanks.forEach(b=>{enHtml=enHtml.replace(b.l,`<span class="blank-mark">( ${b.c.join(' / ')} )</span>`);});if(q.t==='w'&&q.ws)enHtml=enHtml.replace('[A]','<span class="blank-mark">______</span>');const qsub=q.t==='g'?'어법: 알맞은 것 고르기':q.t==='w'?(q.pick==='right'?'어휘: 알맞은 것 고르기':'어휘: 어색한 것 고르기'):q.t==='b'?'빈칸 완성':'어순 배열';const koLine=(q.t==='o'&&q.ko)?`<div class="r-qsub">뜻: ${q.ko}</div>`:'';const cls=isTO?'to':(ok?'ok':'');const oxCls=ok?'ox-o':'ox-x';const oxTxt=isTO?'⏰ 시간초과':(ok?'✓':'✗');return `<div class="review-item ${cls}"><div class="r-num">${q.n} &nbsp;<span class="type-badge ${tCls(q.t)}">${tLabel(q.t)}</span><span class="r-ox ${oxCls}">${oxTxt}</span></div><div class="r-qsub">${qsub}</div>${koLine}${enHtml?`<div class="r-en">${enHtml}</div>`:''}<span class="tag ${isTO?'tag-to':(ok?'tag-ok':'tag-ng')}">내 답: ${ua}</span><span class="tag tag-ok">정답: ${ans}</span></div>`;}).join('')}`;
+}
+
+function countSelectedQuestions(){return ALL_Q.filter(q=>!q.p||selectedPassages.has(q.p)).length;}
+function updateRangeInfo(){
+  const info=document.getElementById('range-info');if(!info)return;
+  const n=countSelectedQuestions();
+  const take=Math.min(TOTAL,n);
+  const startBtn=document.getElementById('start-btn');
+  const cardTake=document.getElementById('info-take');
+  const cardCut=document.getElementById('info-cut');
+  if(cardTake)cardTake.textContent=take;
+  if(cardCut)cardCut.textContent=Math.max(1,Math.round(take*0.1))+'개';
+  if(n===0){
+    info.innerHTML='<span class="range-warn">지문을 1개 이상 선택하세요</span>';
+    if(startBtn){startBtn.disabled=true;startBtn.style.opacity='0.5';startBtn.style.cursor='not-allowed';}
+  }else{
+    info.innerHTML=`선택 지문 <b>${selectedPassages.size}</b>개 · 해당 문항 <b>${n}</b>개 중 <b>${take}</b>문항 출제`;
+    if(startBtn){startBtn.disabled=false;startBtn.style.opacity='';startBtn.style.cursor='';}
+  }
+}
+function refreshChips(){
+  document.querySelectorAll('.range-chip').forEach(chip=>{
+    chip.classList.toggle('on',selectedPassages.has(chip.dataset.p));
+  });
+  updateRangeInfo();
+}
+
+function attachEvents(){
+  const app=document.getElementById('app');
+  const s=app.querySelector('#start-btn');if(s)s.addEventListener('click',start);
+  // 지문 범위 선택
+  app.querySelectorAll('.range-chip').forEach(chip=>chip.addEventListener('click',()=>{
+    const p=chip.dataset.p;
+    if(selectedPassages.has(p))selectedPassages.delete(p);else selectedPassages.add(p);
+    refreshChips();
+  }));
+  const ra=app.querySelector('#range-all');if(ra)ra.addEventListener('click',()=>{selectedPassages=new Set(ALL_PASSAGES);refreshChips();});
+  const rn=app.querySelector('#range-none');if(rn)rn.addEventListener('click',()=>{selectedPassages=new Set();refreshChips();});
+  if(screen==='intro')updateRangeInfo();
+  const r=app.querySelector('#retry-btn');if(r)r.addEventListener('click',start);
+  const hc=app.querySelector('#hist-clear');if(hc)hc.addEventListener('click',()=>{try{localStorage.removeItem(STORAGE_KEY);}catch{}render();});
+  app.querySelectorAll('.hist-item').forEach(item=>{
+    item.addEventListener('click',e=>{
+      if(e.target.closest('#hist-clear'))return;
+      const hi=item.dataset.hi,detail=document.getElementById('hd-'+hi);if(!detail)return;
+      const isOpen=detail.classList.contains('open');
+      app.querySelectorAll('.hist-detail').forEach(d=>d.classList.remove('open'));
+      app.querySelectorAll('.hist-toggle-txt').forEach(t=>{t.textContent='오답 보기 ▼';});
+      if(!isOpen){detail.classList.add('open');const txt=item.querySelector('.hist-toggle-txt');if(txt)txt.textContent='닫기 ▲';}
+    });
+  });
+  app.querySelectorAll('.choice-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    const t=btn.dataset.t,ch=btn.dataset.ch;
+    if(t==='g'){
+      const bi=parseInt(btn.dataset.bi),key=`${idx}_${bi}`;
+      if(answers[key]!==undefined||advancing)return;
+      clearInterval(timerInterval);advancing=true;
+      const cor=questions[idx].blanks[bi].a;answers[key]=ch;answers[idx]=ch;
+      const ok=ch===cor;btn.classList.add(ok?'correct':'wrong');
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b2=>{b2.disabled=true;if(!ok&&b2.dataset.ch===cor)b2.classList.add('correct');});
+      const nb=questions[idx].blanks.findIndex((_,i)=>answers[`${idx}_${i}`]===undefined);
+      setTimeout(()=>{if(nb>=0){advancing=false;clearInterval(timerInterval);timerSec=T_G;startTimer();render();}else{advancing=false;advance();}},ok?400:800);
+    } else if(t==='w'){
+      if(answers[idx]!==undefined||advancing)return;
+      clearInterval(timerInterval);advancing=true;
+      const ok=ch===questions[idx].a;
+      answers[idx]=ch;
+      btn.classList.add(ok?'correct':'wrong');
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b2=>{b2.disabled=true;if(!ok&&b2.dataset.ch===questions[idx].a)b2.classList.add('correct');});
+      setTimeout(()=>{advancing=false;advance();},ok?400:800);
+    }
+  }));
+  const bi=app.querySelector('#blank-inp'),bs=app.querySelector('#blank-sub');
+  if(bi&&bs){
+    const doSub=()=>{
+      const val=bi.value.trim();if(!val||advancing)return;
+      clearInterval(timerInterval);advancing=true;answers[idx]=val;
+      const ok=val.toLowerCase()===questions[idx].a.toLowerCase();
+      bi.classList.add(ok?'correct':'wrong');bi.disabled=true;bs.disabled=true;
+      const fb=document.createElement('div');fb.className=`answer-reveal ${ok?'ar-ok':'ar-ng'}`;
+      fb.innerHTML=ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+questions[idx].a+'</strong>';
+      bs.parentElement.parentElement.appendChild(fb);
+      setTimeout(()=>{advancing=false;advance();},ok?600:1100);
+    };
+    bs.addEventListener('click',doSub);bi.addEventListener('keydown',e=>{if(e.key==='Enter')doSub();});setTimeout(()=>bi.focus(),80);
+  }
+  app.querySelectorAll('.wc-placed').forEach(chip=>chip.addEventListener('click',()=>{const i=parseInt(chip.dataset.pi);orderAvail.push(orderPlaced[i]);orderPlaced.splice(i,1);render();}));
+  app.querySelectorAll('.wc-avail').forEach(chip=>chip.addEventListener('click',()=>{const i=parseInt(chip.dataset.ai);orderPlaced.push(orderAvail[i]);orderAvail.splice(i,1);render();}));
+  const oc=app.querySelector('#order-check');
+  if(oc)oc.addEventListener('click',()=>{
+    if(orderPlaced.length===0||advancing)return;
+    clearInterval(timerInterval);advancing=true;
+    const ua=orderPlaced.join(' ');answers[idx]=ua;
+    const ok=isCorrect(questions[idx],idx);
+    const fb=document.createElement('div');fb.className=`answer-reveal ${ok?'ar-ok':'ar-ng'}`;
+    fb.innerHTML=ok?'✓ 정답입니다!':'✗ 오답 — 정답: <strong>'+questions[idx].a+'</strong>';
+    oc.parentElement.appendChild(fb);oc.disabled=true;
+    app.querySelectorAll('.word-chip').forEach(c=>c.style.pointerEvents='none');
+    setTimeout(()=>{advancing=false;advance();},ok?600:1200);
+  });
+}
+render();
+</script>
+</body>
+</html>
